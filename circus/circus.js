@@ -178,9 +178,20 @@
     Fit.s = Fit.tall ? Math.max(1, Math.min(w / 560, h / 860, 2.4)) : Math.max(0.6, Math.min(w / 1080, h / 760, 2));
     document.documentElement.style.setProperty('--u', `${Fit.s}px`);
     document.documentElement.style.setProperty('--s', Fit.s);
+    low();
+  }
+  /* 横向きのスマホには「縦にしてください」を出す。
+     文字の入力中は、キーボードの分だけ画面が低くなって横長に見えるので、向きとは見なさない */
+  function low() {
+    const w = window.innerWidth, h = window.innerHeight;
+    const typing = document.activeElement && document.activeElement.matches('input, textarea');
+    const upright = window.screen.orientation && /^portrait/.test(window.screen.orientation.type);
+    document.documentElement.classList.toggle('cc-low', w > h && h <= 480 && !typing && !upright);
   }
   fit();
   window.addEventListener('resize', fit);
+  document.addEventListener('focusin', low);
+  document.addEventListener('focusout', () => setTimeout(low, 600)); // キーボードが閉じて、高さが戻るのを待つ
   window.CircusFit = { get: () => ({ ...Fit, w: window.innerWidth, h: window.innerHeight }) };
 
   let lastLayout = '';
@@ -230,7 +241,7 @@
     const host = e.target.closest('.card:not(.back), .explanation-item');
     if (host && host === tipFor) return;
     hideTip();
-    if (!host || host.matches('.selected, .mobile-selected')) return;
+    if (!host || host.matches('.selected, .mobile-selected, .cc-asked')) return;
     const src = host.matches('[data-cast]') ? host : host.querySelector('.tcg-art[data-cast]');
     if (!src || !src.dataset.cast) return;
     tipFor = host;
@@ -251,7 +262,7 @@
   });
   document.addEventListener('pointerdown', hideTip, true);
   document.addEventListener('scroll', hideTip, true);
-  setInterval(() => { if (tipFor && (!tipFor.isConnected || tipFor.matches('.selected, .mobile-selected'))) hideTip(); }, 400);
+  setInterval(() => { if (tipFor && (!tipFor.isConnected || tipFor.matches('.selected, .mobile-selected, .cc-asked'))) hideTip(); }, 400);
 
   /* 霧と、舞う灰 */
   function atmosphere() {
