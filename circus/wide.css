@@ -32,6 +32,9 @@
   body.circus.cc-playing .player-center-info .player-status { max-width: calc(var(--u) * 124); font-size: calc(var(--u) * 13) !important; line-height: calc(var(--u) * 19); }
   body.circus.cc-playing .player-pos:is(.pos-left, .pos-right) .player-pass-wrapper { top: calc(var(--u) * 42) !important; }
 
+  body.circus.cc-playing .player-center-info .player-status .rank-badge { translate: 0 calc(var(--u) * 84); }
+  body.circus.cc-playing .pos-top .player-center-info .player-status .rank-badge { translate: 0 calc(var(--u) * 62); }
+
   /* 相手の手札：持っている枚数ぶんの裏面を、扇に開いて見せる。上の席は右どなり、左右の席は名前の下 */
   .cc-backs { --cw: calc(var(--u) * 38); --step: min(calc(var(--u) * 15), calc(var(--u) * 124 / var(--n))); display: block; position: absolute; z-index: 1; width: 0; height: calc(var(--cw) * 1.5); pointer-events: none; }
   .cc-backs i { position: absolute; left: calc(var(--cw) / -2); top: 0; width: var(--cw); height: 100%; transform-origin: 50% 100%;

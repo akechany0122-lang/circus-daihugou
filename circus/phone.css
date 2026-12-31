@@ -36,8 +36,10 @@ body.circus.cc-playing .player-pos:not(.pos-bottom) .player-avatar-icon { width:
 body.circus.cc-playing .player-pos:not(.pos-bottom) .hand-count-badge { position: absolute !important; z-index: 1010; top: calc(var(--u) * -4) !important; left: calc(50% + calc(var(--u) * 13)) !important; right: auto !important; margin: 0 !important; transform: none !important; width: calc(var(--u) * 25) !important; height: calc(var(--u) * 25) !important; font-size: calc(var(--u) * 13) !important; }
 body.circus.cc-playing .player-center-info .player-status { box-sizing: border-box; max-width: calc(var(--u) * 92); padding: 0 calc(var(--u) * 6) !important; font-size: calc(var(--u) * 11) !important; line-height: calc(var(--u) * 17); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* あがった相手の順位は、顔の下に札で */
-body.circus.cc-playing .player-center-info .player-status:has(.rank-badge) { display: block; position: relative; overflow: visible; }
+body.circus.cc-playing .player-center-info .player-status:has(.rank-badge) { display: block; position: relative; z-index: 1011 !important; overflow: visible; }
 body.circus.cc-playing .player-center-info .player-status .rank-badge { position: absolute; left: 50%; bottom: calc(100% - 1px); transform: translateX(-50%); padding: 0 calc(var(--u) * 7); border-radius: 3px; background: #7d1624; color: #f7dc94; font-size: calc(var(--u) * 12); line-height: calc(var(--u) * 17); box-shadow: 0 2px calc(var(--u) * 5) rgba(0,0,0,.6); }
+/* 順位の札は、顔の下のはしに重ねる（上に出すと、画面の上で切れる） */
+body.circus.cc-playing .player-center-info .player-status .rank-badge { translate: 0 calc(var(--u) * 54); white-space: nowrap; }
 body.circus.cc-playing .player-center-info .player-status .rank-badge.rank-fugo { background: #2d4d78; color: #eef2f7; }
 body.circus.cc-playing .player-center-info .player-status .rank-badge.rank-hinmin { background: #c3a679; color: #4a2f1c; }
 body.circus.cc-playing .player-center-info .player-status .rank-badge.rank-daihinmin { background: #5b4a3c; color: #eadfc4; }
