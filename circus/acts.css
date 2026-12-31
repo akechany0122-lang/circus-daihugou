@@ -118,7 +118,10 @@ body.circus .player-pos.cc-dest .player-avatar-icon { box-shadow: 0 0 0 4px #f0d
 @keyframes a-knife { 0% { transform: rotate(var(--r, 10deg)) translate(230em, var(--d, 0)); opacity: 1; } 99% { opacity: 1; } 100% { transform: rotate(var(--r, 10deg)) translate(-240em, var(--d, 0)); opacity: 0; } }
 /* 9 */
 .a-spin { animation: a-spin 2.1s linear both; }
-@keyframes a-spin { 0% { transform: scale(.3); opacity: 0; } 8% { opacity: 1; } 14% { transform: rotate(-70deg); } 40% { transform: rotate(-215deg); animation-timing-function: ease-in; } 48% { transform: scaleX(.02) rotate(-225deg); } 56% { transform: scaleX(-1) rotate(-235deg); } 100% { transform: scaleX(-1) rotate(-500deg); opacity: 1; } }
+/* 裏返すと、つぶれた途中が細い線に見えるので、2つの矢印を入れ替える */
+.a-spin { animation-duration: .95s; } .a-spin.two { --f: -1; animation: a-spin-two 1.25s linear both; } .a-spin.two > img { scale: -1 1; }
+@keyframes a-spin { 0% { transform: rotate(0deg) scale(.4); opacity: 0; } 18% { opacity: 1; } 26% { transform: rotate(-60deg) scale(1); } 72% { transform: rotate(-215deg) scale(1); opacity: 1; } 100% { transform: rotate(-240deg) scale(.72); opacity: 0; } }
+@keyframes a-spin-two { 0% { transform: rotate(0deg) scale(.72); opacity: 0; } 16% { transform: rotate(14deg) scale(1.06); opacity: 1; } 26% { transform: rotate(40deg) scale(1); } 100% { transform: rotate(290deg) scale(1); opacity: 1; } }
 @keyframes a-tilt { 0% { transform: none; } 30% { transform: rotate(-7deg); } 62% { transform: rotate(9deg); } 100% { transform: rotate(2deg); } }
 /* 10 */
 .a-hatwrap { inset: 0; }
@@ -143,7 +146,25 @@ body.circus .player-pos.cc-dest .player-avatar-icon { box-shadow: 0 0 0 4px #f0d
 @keyframes cc-fade { 0% { opacity: 0; } 14%, 84% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes a-chip { from { transform: translateY(40em) scale(.1) rotate(-160deg); opacity: 0; } }
 .a-chip b { position: absolute; inset: 0; translate: 0 -53%; display: flex; align-items: center; justify-content: center; font: 900 17em/1 'Cinzel', serif; color: #f7dfa0; }
-/* 2 */
+/* 2：場の札の上で、サルの手が2枚をはたき落とす */
+.a-knock { animation: a-knock 2.1s linear both; }
+@keyframes a-knock { 0% { transform: translateY(26em) rotate(0deg) scale(.6); opacity: 0; } 12%, 37% { transform: translateY(0) rotate(var(--t)) scale(1); opacity: 1; } 41% { transform: translateY(16em) rotate(calc(var(--t) * -1.5)) scale(1.04, .9); animation-timing-function: ease-in; } 88% { opacity: 1; } 100% { transform: translate(var(--x), 168em) rotate(var(--r)) scale(1); opacity: 0; } }
+.a-slap { animation: a-slap 2.1s linear both; transform-origin: 50% 0; }
+@keyframes a-slap { 0% { transform: translateY(-70em) rotate(16deg); opacity: 0; } 14% { transform: translateY(-34em) rotate(18deg); opacity: 1; } 30% { transform: translateY(-48em) rotate(24deg); animation-timing-function: cubic-bezier(.7,0,1,.6); } 38% { transform: translateY(6em) rotate(-3deg); } 44% { transform: translateY(17em) rotate(-9deg); } 58% { transform: translateY(12em) rotate(-7deg); opacity: 1; } 80%, 100% { transform: translateY(-70em) rotate(6deg); opacity: 0; } }
+.a-pow { animation: a-pow .6s ease-out both; }
+@keyframes a-pow { 0% { transform: scale(.2) rotate(-20deg); opacity: 0; } 25% { transform: scale(1.1) rotate(4deg); opacity: 1; } 60% { transform: scale(1); opacity: 1; } 100% { transform: scale(1.12); opacity: 0; } }
+/* 2：はたかれた人の手もと。--k は演出の速さ */
+.cc-slap { --cw: calc(var(--u) * 46); position: fixed; z-index: 2600; width: 0; height: 0; pointer-events: none; }
+.cc-slap i { position: absolute; will-change: transform, opacity; } .cc-slap img { display: block; width: 100%; }
+.cc-slap .s-arm { width: calc(var(--u) * 78); left: calc(var(--u) * -39); bottom: calc(var(--u) * -34); transform-origin: 50% 0; animation: s-arm calc(.76s * var(--k, 1)) linear both; }
+@keyframes s-arm { 0% { transform: translateY(-58%) rotate(20deg); opacity: 0; } 12% { transform: translateY(-62%) rotate(24deg); opacity: 1; animation-timing-function: cubic-bezier(.7,0,1,.6); } 30% { transform: translateY(0) rotate(-3deg); } 38% { transform: translateY(9%) rotate(-8deg); } 62% { transform: translateY(5%) rotate(-6deg); opacity: 1; } 100% { transform: translateY(-60%) rotate(8deg); opacity: 0; } }
+.cc-slap.me { --cw: calc(var(--u) * 64); } .cc-slap.me .s-arm { width: calc(var(--u) * 108); left: calc(var(--u) * -54); bottom: calc(var(--u) * -46); } .cc-slap.me .s-pow { scale: 1.35; }
+.cc-slap .s-pow { width: calc(var(--u) * 116); left: calc(var(--u) * -58); top: calc(var(--u) * -58); animation: a-pow calc(.36s * var(--k, 1)) calc(.22s * var(--k, 1)) ease-out both; }
+.cc-slap .s-card { width: var(--cw); height: calc(var(--cw) * 1.5); left: calc(var(--cw) / -2); top: calc(var(--cw) * -.75); background: url('img/card_back.webp') center / 100% 100% no-repeat; border-radius: 7% / 4.7%; box-shadow: 0 4px 9px rgba(0,0,0,.6); animation: s-card calc(.53s * var(--k, 1)) calc(.23s * var(--k, 1)) both; }
+@keyframes s-card { 0% { transform: translate(0, 0) rotate(0deg); opacity: 0; animation-timing-function: cubic-bezier(.4,0,.9,.7); } 6% { opacity: 1; } 62% { transform: translate(var(--dx), var(--dy)) rotate(var(--r)); animation-timing-function: ease-out; } 76% { transform: translate(var(--dx), calc(var(--dy) - var(--u) * 7)) rotate(calc(var(--r) * .5)); animation-timing-function: ease-in; } 92%, 100% { transform: translate(var(--dx), var(--dy)) rotate(0deg); opacity: 1; } }
+body.circus .player-area.cc-slapped { animation: cc-slapped .34s .22s ease-out; }
+@keyframes cc-slapped { 20% { translate: 0 calc(var(--u) * 9); } 50% { translate: 0 calc(var(--u) * -4); } 75% { translate: 0 calc(var(--u) * 2); } }
+@media (prefers-reduced-motion: reduce) { .cc-slap .s-arm, .cc-slap .s-pow { display: none; } }
 @keyframes a-thud { 0% { transform: none; } 10% { transform: translateY(3.5%) rotate(-1.5deg); } 24% { transform: none; } 38% { transform: translateY(3.5%) rotate(2deg); } 55%, 100% { transform: none; } }
 /* JOKER */
 .a-wheel { animation: a-wheel 2.3s cubic-bezier(.1,.7,.3,1) both; }

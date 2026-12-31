@@ -7,7 +7,7 @@
   let lastRevSound = 0;
 
   /* 効果音は、先に波形まで読んでおいて鳴らす（スマホで <audio> を鳴らすたびに動きが止まるのを防ぐ） */
-  const NAMES = ['card_light', 'card_play', 'card_crumple', 'start', 'ready', 'shield', 'slash', 'watch', 'select', 'revolution', 'win', 'card_shuffle', 'boom', 'drop', 'hang', ...['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'JOKER'].map((r) => 'se_' + r)];
+  const NAMES = ['card_light', 'card_play', 'card_crumple', 'start', 'ready', 'shield', 'slash', 'watch', 'select', 'revolution', 'win', 'card_shuffle', 'boom', 'drop', 'slap', 'hang', ...['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'JOKER'].map((r) => 'se_' + r)];
   const waves = {};
   let ac = null;
   function wake() {
@@ -53,7 +53,7 @@
       sm.playStartSE = () => { if (Date.now() - lastRevSound > 600) play('start', 0.4); };
       sm.playReadySE = () => play('ready', 0.45);
       sm.playShieldMissSE = () => play('shield', 0.5);
-      sm.playSlashSE = () => play('drop', 0.7);            // 2：札が落ちる
+      sm.playSlashSE = () => play('slap', 0.75);            // 2：はたかれて、札が落ちる
       sm.playExplosionSE = () => play('boom', 0.55);       // Q：大砲がとどろく
       sm.playEffectSE = (rank) => {
         if (rank === 'kwatch_start.mp3') return play('watch', 0.45);

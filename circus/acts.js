@@ -3,7 +3,7 @@
 (function () {
   const IMG = 'circus/img/';
   const FACES = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'JOKER'].map((r) => `card_${r}.webp`);
-  const PARTS = ['ball', 'band', 'board', 'board2', 'board3', 'board4', 'burst', 'cat', 'chip', 'crowng', 'down', 'drum', 'hat', 'knife', 'lens', 'parcel', 'patch', 'plus', 'ribbon', 'flag1', 'flag2', 'way', 'spin', 'stars', 'up', 'wheel', 'wing'].map((n) => `act_${n}.webp`);
+  const PARTS = ['ball', 'band', 'board', 'board2', 'board3', 'board4', 'burst', 'cat', 'chip', 'crowng', 'down', 'drum', 'hat', 'knife', 'lens', 'parcel', 'patch', 'plus', 'ribbon', 'flag1', 'flag2', 'way', 'spin', 'stars', 'up', 'wheel', 'wing', 'slap', 'pow'].map((n) => `act_${n}.webp`);
 
   // part(部品, 幅, 中心x, 中心y, 動きの名前, 開始の秒)。x・y は札の左上からの位置（札は 100×150）
   const part = (name, w, x, y, cls, delay, extra) =>
@@ -37,8 +37,8 @@
       back: () => ['t', 'b'].map((k) => part(p('band'), 262, 50, 75, `a-band ${k}`, 0.2)).join(''),
       front: () => part(p('knife'), 88, 50, 72, 'a-knife', 0.75) + part(p('knife'), 88, 50, 72, 'a-knife two', 1.0)
     },
-    // 9：回っていた輪が、くるりと裏返って逆に回る
-    9: { back: () => part(p('spin'), 196, 50, 75, 'a-spin', 0.15) },
+    // 9：回っていた矢印が止まって消え、逆向きの矢印が回りだす
+    9: { back: () => part(p('spin'), 196, 50, 75, 'a-spin', 0.1) + part(p('spin'), 196, 50, 75, 'a-spin two', 0.95) },
     // 10：札が帽子へ吸いこまれて消える
     10: { front: () => `<i class="a-hatwrap">${part(p('hat'), 104, 50, 112, 'a-hat', 0.2)}<i class="a-hole">${part(BACK, 30, 34, 60, 'a-drop', 0.7)}${part(BACK, 30, 64, 60, 'a-drop', 0.95)}</i></i>` + bits(9, 82, 1.45) },
     // J：上と下の矢印が、ひっくり返って入れ替わる
@@ -49,8 +49,8 @@
     K: { front: () => part(p('lens'), 78, 50, 80, 'a-lens', 0.2) },
     // A：化けられる4つの数字がならぶ
     A: { front: () => ['6', '7', 'Q', 'K'].map((t, i) => `<i class="a-chip" style="left:${-1 + i * 34}em;top:-14em;animation-delay:${0.25 + i * 0.14}s"><img src="${IMG}${p('chip')}" alt=""><b>${t}</b></i>`).join('') },
-    // 2：札が2枚、左右へ落ちていく
-    2: { back: () => part(BACK, 34, 50, 60, 'a-blown', 0.4, '--x:-95em;--y:62em;--r:-150deg') + part(BACK, 34, 50, 60, 'a-blown', 0.6, '--x:95em;--y:62em;--r:150deg') },
+    // 2：サルの手が上から札をはたき、2枚がばらばらと落ちる
+    2: { front: () => part(BACK, 36, 33, 6, 'a-knock', 0.1, '--t:-9deg;--x:-34em;--r:-150deg') + part(BACK, 36, 67, 6, 'a-knock', 0.1, '--t:9deg;--x:34em;--r:165deg') + part(p('pow'), 96, 50, 4, 'a-pow', 0.88) + part(p('slap'), 60, 50, -36, 'a-slap', 0.1) },
     // JOKER：七色の輪が回り、紙ふぶきが舞う
     Joker: { back: () => part(p('wheel'), 216, 50, 75, 'a-wheel', 0.15), front: () => bits(22, 70, 0.6) }
   };
