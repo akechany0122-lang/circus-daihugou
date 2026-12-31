@@ -1,0 +1,74 @@
+/* =====================================================================
+   横長の対戦画面（パソコン・横向きのタブレット）。phone.css の土台に重ねる。
+   左上：退場・速さ・出来事／上・左・右：相手（輪の外）／中央：場／右上：捨て札
+   下：左に自分、まんなかに手札とその下のボタン、右に選んだ札の説明
+   長さはすべて --u の倍数。高さ760・幅1080の画面を 1 として、画面に合わせて伸び縮みする。
+   ===================================================================== */
+@media (min-width: 769px) and (orientation: landscape) {
+  body.circus.cc-playing { --bar: 0px; --foot: calc(var(--u) * 66); --handh: calc(var(--u) * 190);
+    --mid: calc((100dvh - var(--u) * 354) / 2 + var(--u) * 100); --card: calc(var(--u) * 126);
+    --side: max(calc(var(--u) * 18), calc(50vw - var(--u) * 640)); /* 超横長では、自分の席とボタンを手札のほうへ寄せる */ }
+
+  body.circus.cc-playing .table-container { height: 100dvh !important; }
+
+  /* 左上 */
+  body.circus.cc-playing .btn-exit-to-title { position: fixed !important; transform: none !important; top: calc(var(--u) * 16) !important; left: calc(var(--u) * 16) !important; height: calc(var(--u) * 38); padding: 0 calc(var(--u) * 18) !important; font-size: calc(var(--u) * 15) !important; }
+  body.circus.cc-playing .cc-speed { top: calc(var(--u) * 16); left: calc(var(--u) * 126); right: auto; height: calc(var(--u) * 38); padding: 0 calc(var(--u) * 13); font-size: calc(var(--u) * 13); }
+  body.circus.cc-playing .cc-log, body.circus.cc-playing.cc-online .cc-log { top: calc(var(--u) * 64); left: calc(var(--u) * 16); right: auto; width: calc(var(--u) * 220); height: auto; z-index: 900; display: block; }
+  .cc-log div { text-align: left; } .cc-log div:not(:last-child) { font-size: calc(var(--u) * 12); line-height: calc(var(--u) * 18); }
+  .cc-goal { left: auto; right: calc(var(--u) * 16); top: calc(var(--u) * 16); transform: none; font-size: calc(var(--u) * 16); }
+
+  /* 相手3人：輪の外側に、まっすぐ */
+  body.circus.cc-playing .player-pos:not(.pos-bottom) { width: auto; height: auto; translate: none; scale: none; transform-origin: 50% 50%; }
+  body.circus.cc-playing .player-pos:not(.pos-bottom) .player-area { width: auto !important; height: auto !important; transform: none !important; }
+  body.circus.cc-playing .player-pos.pos-top { top: calc(var(--u) * 10) !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important; }
+  body.circus.cc-playing .player-pos.pos-left, body.circus.cc-playing .player-pos.pos-right { top: var(--mid) !important; transform: translateY(-50%) !important; }
+  body.circus.cc-playing .player-pos.pos-left { left: max(calc(var(--u) * 34), calc(50vw - (100dvh - var(--u) * 354) / 1.6 - var(--u) * 170)) !important; right: auto !important; }
+  body.circus.cc-playing .player-pos.pos-right { right: max(calc(var(--u) * 34), calc(50vw - (100dvh - var(--u) * 354) / 1.6 - var(--u) * 170)) !important; left: auto !important; }
+  body.circus.cc-playing .player-pos:not(.pos-bottom) .player-center-info { position: relative !important; inset: auto !important; top: 0 !important; left: 0 !important; transform: none !important; width: calc(var(--u) * 124); }
+  body.circus.cc-playing .player-pos:is(.pos-left, .pos-right) .player-avatar-icon { width: calc(var(--u) * 84) !important; height: calc(var(--u) * 84) !important; }
+  body.circus.cc-playing .player-pos:is(.pos-left, .pos-right) .hand-count-badge { left: calc(50% + var(--u) * 22) !important; width: calc(var(--u) * 32) !important; height: calc(var(--u) * 32) !important; font-size: calc(var(--u) * 16) !important; }
+  body.circus.cc-playing .player-pos.pos-top .player-avatar-icon { width: calc(var(--u) * 62) !important; height: calc(var(--u) * 62) !important; }
+  body.circus.cc-playing .player-center-info .player-status { max-width: calc(var(--u) * 124); font-size: calc(var(--u) * 13) !important; line-height: calc(var(--u) * 19); }
+  body.circus.cc-playing .player-pos:is(.pos-left, .pos-right) .player-pass-wrapper { top: calc(var(--u) * 42) !important; }
+
+  /* 相手の手札：持っている枚数ぶんの裏面を、扇に開いて見せる。上の席は右どなり、左右の席は名前の下 */
+  .cc-backs { --cw: calc(var(--u) * 38); --step: min(calc(var(--u) * 15), calc(var(--u) * 124 / var(--n))); display: block; position: absolute; z-index: 1; width: 0; height: calc(var(--cw) * 1.5); pointer-events: none; }
+  .cc-backs i { position: absolute; left: calc(var(--cw) / -2); top: 0; width: var(--cw); height: 100%; transform-origin: 50% 100%;
+    transform: translateX(calc(var(--i) * var(--step))) rotate(calc(var(--i) * 26deg / max(var(--n), 5))) translateY(calc(var(--i) * var(--i) * var(--u) * 14 / max(var(--n) * var(--n), 20))); transition: transform .3s ease; }
+  .pos-left .cc-backs, .pos-right .cc-backs { left: 50%; top: calc(100% + var(--u) * 14); }
+  .pos-top .cc-backs { left: calc(50% + var(--u) * 138); top: calc(var(--u) * 16); }
+
+  /* 場 */
+  body.circus.cc-playing .play-area { width: calc(var(--u) * 300); height: calc(var(--u) * 300); left: 50% !important; transform: translate(-50%, -50%) !important; }
+
+  .cc-turn { left: max(0px, calc(50vw - (100dvh - var(--u) * 354) / 1.6)); right: max(0px, calc(50vw - (100dvh - var(--u) * 354) / 1.6)); } /* 左右の相手にかけず、輪の幅に収める */
+
+  /* 下の段 */
+  body.circus.cc-playing .player-pos.pos-bottom { left: 50% !important; bottom: calc(var(--u) * 66) !important; width: calc(100vw - var(--u) * 372); height: calc(var(--u) * 150) !important; transform: translateX(-50%) !important; translate: none; scale: none; }
+  body.circus.cc-playing .player-pos.pos-bottom .card { width: calc(var(--u) * 100) !important; height: calc(var(--u) * 141) !important; }
+  body.circus .player-area.player-0 .card.mobile-selected { translate: 0 calc(var(--u) * -22); }
+  body.circus.cc-playing .player-you-info-fixed { left: calc(var(--side) + var(--u) * 12) !important; bottom: calc(var(--u) * 20) !important; width: calc(var(--u) * 116); }
+  body.circus.cc-playing .player-you-info-fixed .player-avatar-icon { width: calc(var(--u) * 84) !important; height: calc(var(--u) * 84) !important; }
+  body.circus.cc-playing .player-you-info-fixed .hand-count-badge { left: calc(50% + var(--u) * 20) !important; width: calc(var(--u) * 32) !important; height: calc(var(--u) * 32) !important; font-size: calc(var(--u) * 16) !important; }
+  body.circus.cc-playing .player-you-info-fixed .player-status { font-size: calc(var(--u) * 13) !important; line-height: calc(var(--u) * 19); }
+  body.circus.cc-playing .action-panel { position: fixed; left: 50% !important; right: auto !important; bottom: calc(var(--u) * 16) !important; width: calc(var(--u) * 420) !important; transform: translateX(-50%) !important; flex-direction: row !important; gap: calc(var(--u) * 16) !important; }
+  body.circus.cc-playing .action-panel .action-btn { flex: 1; min-width: 0 !important; height: calc(var(--u) * 50); font-size: calc(var(--u) * 21) !important; }
+  body.circus.cc-playing .player-you-info-fixed .turn-timer-gauge-container { inset: auto auto calc(var(--u) * 5) calc(50vw - var(--u) * 210) !important; width: calc(var(--u) * 420) !important; }
+  .cc-preview { left: auto; right: var(--side, 18px); bottom: calc(var(--u) * 20); transform: none; width: clamp(calc(var(--u) * 172), calc(50vw - var(--side, 18px) - var(--u) * 446), calc(var(--u) * 262)); display: block; padding: calc(var(--u) * 8) calc(var(--u) * 11); }
+  .cc-preview-state { position: static; flex-wrap: wrap; margin-top: calc(var(--u) * 5); } .cc-chip { white-space: normal !important; }
+  @keyframes cc-rise { from { opacity: 0; } }
+
+  /* 結果 */
+  body.circus.cc-over .game-over-overlay { top: 50dvh !important; }
+
+  /* 捨て札：右上 */
+  body.circus.cc-playing .altar-container { position: fixed; top: calc(var(--u) * 64) !important; bottom: auto !important; right: calc(var(--u) * 40) !important; width: calc(var(--u) * 62) !important; height: calc(var(--u) * 62) !important; }
+  body.circus.cc-playing .altar-count { font-size: calc(var(--u) * 13) !important; line-height: calc(var(--u) * 19); bottom: calc(var(--u) * -24) !important; }
+  body.circus.cc-playing .altar-pile-card { width: calc(var(--u) * 42) !important; }
+}
+
+/* マウスのある端末だけ：触れた札を少し持ち上げる（横には動かさない）。指で触る端末では動かさない */
+@media (hover: hover) and (pointer: fine) {
+  body.circus.cc-playing .player-area.player-0 .card.selectable:hover:not(.mobile-selected) { translate: 0 calc(var(--u) * -9); }
+}

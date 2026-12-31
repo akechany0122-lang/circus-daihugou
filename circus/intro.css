@@ -1,0 +1,24 @@
+/* オープニングの映像（intro.js）。長さは --u（画面の幅の約1/100） */
+.cc-intro { position: fixed; inset: 0; z-index: 9000000; overflow: hidden; background: #050308; contain: strict; user-select: none; -webkit-user-select: none; }
+.cc-intro::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 48%, transparent 36%, rgba(3,1,6,.78) 100%); } /* まわりは闇に沈む */
+.in-view { position: absolute; inset: 0; overflow: hidden; perspective: calc(var(--u) * 110); perspective-origin: 50% 50%; }
+.in-cam { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; will-change: transform; }
+.in-o { position: absolute; transform-origin: 50% 100%; pointer-events: none; }
+.in-o > img, .in-d > img { display: block; width: 100%; }
+.in-d { position: relative; width: 100%; }
+.in-p { position: absolute; display: block; }
+.in-d > .in-p { display: block; }
+.in-c { display: block; width: 100%; height: 100%; }
+.in-fog { opacity: .2; } .in-fog > div { width: 100%; height: 100%; }
+.in-string { position: absolute; width: max(1px, calc(var(--u) * .12)); height: calc(var(--u) * 60); background: linear-gradient(transparent, rgba(214,204,180,.55) 40%); }
+.in-hang { width: max(1px, calc(var(--u) * .16)); height: 100%; margin: 0 auto; background: linear-gradient(rgba(214,204,180,.6), rgba(214,204,180,.05)); }
+.in-rope { position: absolute; bottom: 99%; width: calc(var(--u) * .8); height: calc(var(--u) * 80); margin-left: calc(var(--u) * -.4); background: repeating-linear-gradient(155deg, #b48a4c 0 4px, #7c5a2c 4px 7px); }
+.in-line3 { background: repeating-linear-gradient(65deg, #b48a4c 0 4px, #7c5a2c 4px 7px); }
+.in-eye { position: absolute; overflow: hidden; background: #cfc6b0; clip-path: polygon(0 34%, 17% 14%, 34% 3%, 50% 0, 66% 3%, 84% 16%, 100% 35%, 84% 72%, 66% 93%, 50% 100%, 34% 94%, 16% 72%); }
+.in-bit { width: 100%; }
+.in-skip { position: absolute; z-index: 300; right: max(12px, env(safe-area-inset-right)); top: max(10px, env(safe-area-inset-top)); min-width: 74px; height: 40px; padding: 0 14px; border: 0; border-radius: 5px; background: linear-gradient(#f3e6c8, #dcc79c); color: #3a1812; font: 800 14px/1 var(--font-main, serif); box-shadow: 0 4px 12px rgba(0,0,0,.6), inset 0 0 0 2px #a87f3e; cursor: pointer; }
+/* 幕の前の案内（初めて開いた時だけ） */
+.cc-curtain-text.gate small::after { content: none; }
+.in-open { display: block; width: 100%; height: 52px; margin: 14px 0 0; border: 0; border-radius: 5px; background: linear-gradient(#97202f, #65121f); color: #fbeecb; font: 800 18px/1 var(--font-main, serif); letter-spacing: .12em; box-shadow: 0 4px 10px rgba(0,0,0,.4), inset 0 0 0 2px #c79a4c; cursor: pointer; }
+.in-pass { margin: 8px 0 -8px; padding: 10px 14px; border: 0; background: none; color: #7a3a2a; font: 700 14px/1.2 var(--font-main, serif); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.cc-ico.movie { width: 38px; background-image: url('img/in_door.webp'); height: 34px; margin-top: -6px; }
