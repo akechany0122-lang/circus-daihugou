@@ -815,3 +815,22 @@ body.circus .cc-room .cc-rules { margin: 0; color: #f0d99a; font-weight: 700; }
 @media (max-width: 768px), (orientation: portrait) {
   .cc-spec-tabs { gap: calc(var(--u) * 5); } .cc-spec-tabs button { flex: none; padding: 0 calc(var(--u) * 9); } .cc-spec-tabs button.face { width: calc(var(--u) * 36); height: calc(var(--u) * 36); padding: calc(var(--u) * 2.5); } .cc-spec-tabs .fast span { display: none; }
 }
+
+/* 初めて開いた人に、名前を聞く窓 */
+.cc-name .cc-dialog-box { display: flex; flex-direction: column; align-items: center; gap: 13px; }
+.cc-name .cc-dialog-box :is(h3, p) { margin: 0; word-break: auto-phrase; text-wrap: balance; }
+@media (max-width: 350px) { .cc-name .cc-dialog-box { padding: 20px 14px; } .cc-name .cc-dialog-box h3 { font-size: 18px; } .cc-name .cc-dialog-box p, .cc-name .cc-link { font-size: 12.5px; } }
+.cc-name input { box-sizing: border-box; width: 100%; padding: 12px; border: 0; border-radius: 7px; background: linear-gradient(#f3e6c8, #dcc79c); color: #3a1812; font: 700 20px/1.3 var(--font-main); text-align: center; box-shadow: inset 0 2px 5px rgba(58,24,18,.45); }
+.cc-name input::placeholder { color: #8a6a50; font-weight: 500; } .cc-name input:focus-visible { outline: 3px solid #ffe9b0; outline-offset: 2px; }
+.cc-name .action-btn:disabled { filter: grayscale(.7) brightness(.65); cursor: default; }
+
+/* プロフィールのチップと戦績 */
+.cc-me { margin: 0 0 14px; padding: 10px 12px 12px; border-radius: 8px; background: linear-gradient(#f3e6c8, #dcc79c); color: #3a1812; box-shadow: 0 3px 8px rgba(0,0,0,.5); font-family: var(--font-main); }
+.cc-me h3 { margin: 0 0 6px; font-size: 14px; } .cc-me p { margin: 0; } .cc-me small { display: block; font-size: 12px; } .cc-me i { margin-left: 2px; font-size: 13px; font-style: normal; font-weight: 600; }
+.cc-me-chips, .cc-me-sum { display: flex; gap: 8px; } .cc-me-chips > p, .cc-me-sum > p { flex: 1; min-width: 0; text-align: center; }
+.cc-me-chips b, .cc-me-sum b { display: inline-flex; align-items: baseline; font-size: 21px; font-variant-numeric: tabular-nums; } .cc-me-chips img { align-self: center; width: 24px; height: 24px; margin-right: 5px; }
+.cc-me .cc-me-marks { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 8px; font-size: 13px; }
+.cc-me .cc-me-none { padding: 6px 0; text-align: center; font-size: 13.5px; line-height: 1.6; }
+.cc-me table { width: 100%; margin-top: 9px; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.cc-me :is(th, td) { padding: 5px 1px; text-align: center; font-weight: 700; } .cc-me thead th { font-size: 11.5px; font-weight: 600; white-space: nowrap; } .cc-me tbody tr { border-top: 1px dashed rgba(58,24,18,.35); } .cc-me tbody th { text-align: left; font-size: 12.5px; white-space: nowrap; }
+body.circus .cc-profile-do { position: sticky; bottom: -18px; margin: 0 -22px -18px; padding: 12px 22px 16px; background: linear-gradient(transparent, #2A0510 22%); }

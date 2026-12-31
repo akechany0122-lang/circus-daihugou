@@ -10,6 +10,13 @@
     cpuPrize: [20, 10, 5, 0],
     saved() { try { return JSON.parse(localStorage.getItem('cc_purse')); } catch (e) { return null; } },
     save(p) { try { localStorage.setItem('cc_purse', JSON.stringify(p)); } catch (e) { /* 保存できなくても遊べる */ } },
+    // 戦績。この端末の中だけに残す { cpu: { 大富豪: 3, … }, friend: {…}, online: {…} }
+    record() { try { return JSON.parse(localStorage.getItem('cc_record')) || {}; } catch (e) { return {}; } },
+    addRecord(kind, title) {
+      const r = this.record(); r[kind] = r[kind] || {}; r[kind][title] = (r[kind][title] || 0) + 1;
+      try { localStorage.setItem('cc_record', JSON.stringify(r)); } catch (e) { /* 保存できなくても遊べる */ }
+      return r;
+    },
     // 貸し場のJOKERのせりふ
     say(p, done) {
       if (done === 'borrow') return '500枚、貸したよ。名前に付いた印は、\nほかの人にも見えるからね。';
