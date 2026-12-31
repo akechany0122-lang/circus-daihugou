@@ -86,27 +86,28 @@
 
   /* ---------- 順位の看板：カットインや革命の絵が終わるのを待って、上から下りてくる ---------- */
   const SIGNS = [
-    ['大富豪', '1位であがり', p('board'), p('crowng')],
-    ['富豪', '2位であがり', p('board2'), p('stars')],
-    ['貧民', '3位であがり', p('board3'), p('patch')],
-    ['大貧民', '4位で終わり', p('board4'), p('cat')]
+    ['大富豪', 'であがり', p('board'), p('crowng')],
+    ['富豪', 'であがり', p('board2'), p('stars')],
+    ['貧民', 'であがり', p('board3'), p('patch')],
+    ['大貧民', 'で終わり', p('board4'), p('cat')],
+    ['平民', 'であがり', p('board3'), p('patch')] // 3人で遊ぶときの、まんなか
   ];
   const queue = [];
   let showing = false;
-  const signHtml = (i, who) => `
+  const signHtml = (i, place, who) => `
     <span class="cc-rope l"></span><span class="cc-rope r"></span>
     <img class="cc-sign-board" src="${IMG}${SIGNS[i][2]}" alt=""><img class="cc-sign-deco" src="${IMG}${SIGNS[i][3]}" alt="">
-    <span class="cc-sign-text">${who ? '<small></small>' : ''}<b>${SIGNS[i][0]}</b><em>${SIGNS[i][1]}</em></span>`;
+    <span class="cc-sign-text">${who ? '<small></small>' : ''}<b>${SIGNS[i][0]}</b><em>${place}位${SIGNS[i][1]}</em></span>`;
   function pump() {
     if (showing || !queue.length) return;
     if (!document.body.classList.contains('cc-playing') || document.body.classList.contains('cc-over')) { queue.length = 0; return; }
     if (document.querySelector('.cc-act, .cc-movie, .selection-overlay-ui, .cc-turn, .cc-bomb, .cc-copied')) { setTimeout(pump, 120); return; }
-    const { index, who, rate } = queue.shift();
+    const { index, who, rate, place } = queue.shift();
     showing = true;
     const d = document.createElement('div');
-    d.className = `cc-sign s${index + 1}`;
+    d.className = `cc-sign s${index === 4 ? 3 : index + 1}`;
     d.setAttribute('role', 'status');
-    d.innerHTML = signHtml(index, who);
+    d.innerHTML = signHtml(index, place, who);
     d.querySelector('small').textContent = who;
     d.style.animationDuration = `${2.2 / rate}s`;
     document.body.appendChild(d);
@@ -115,8 +116,8 @@
     setTimeout(() => { d.remove(); showing = false; pump(); }, 2200 / rate);
   }
   window.CircusSign = {
-    html: (i) => ({ __html: SIGNS[i] ? signHtml(i) : '' }),
-    show(index, who, rate) { if (SIGNS[index] && !(rate > 5)) { queue.push({ index, who, rate: rate || 1 }); setTimeout(pump, index === 3 ? 100 : 1100 / (rate || 1)); } },
+    html: (i, place) => ({ __html: SIGNS[i] ? signHtml(i, place) : '' }),
+    show(index, who, rate, place) { if (SIGNS[index] && !(rate > 5)) { queue.push({ index, who, place, rate: rate || 1 }); setTimeout(pump, index === 3 ? 100 : 1100 / (rate || 1)); } },
     clear() { queue.length = 0; showing = false; document.querySelectorAll('.cc-sign:not(.stay)').forEach((d) => d.remove()); }
   };
 })();

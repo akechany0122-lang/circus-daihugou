@@ -81,13 +81,14 @@ body.circus.cc-playing .player-you-info-fixed { bottom: calc(calc(var(--u) * 6) 
 body.circus.cc-playing .player-you-info-fixed .player-avatar-icon { position: relative !important; inset: auto !important; width: calc(var(--u) * 46) !important; height: calc(var(--u) * 46) !important; box-sizing: border-box; margin: 0 auto !important; }
 body.circus.cc-playing .player-you-info-fixed .hand-count-badge { position: absolute !important; z-index: 1010; top: calc(var(--u) * -6) !important; left: calc(var(--u) * 40) !important; margin: 0 !important; transform: none !important; width: calc(var(--u) * 23) !important; height: calc(var(--u) * 23) !important; font-size: calc(var(--u) * 12) !important; }
 body.circus.cc-playing .player-you-info-fixed .player-status { position: static !important; width: auto !important; min-width: 0; margin: 1px auto 0 !important; padding: 0 calc(var(--u) * 6) !important; font-size: calc(var(--u) * 10.5) !important; line-height: calc(var(--u) * 15); white-space: nowrap; }
-body.circus.cc-playing .player-you-info-fixed .rank-badge { display: none; }
+body.circus.cc-playing .player-you-info-fixed .rank-badge { position: absolute; left: 50%; bottom: calc(100% + var(--u) * 1); transform: translateX(-50%); z-index: 1011; margin: 0; padding: 0 calc(var(--u) * 6); border: 0; border-radius: 3px; background: #7d1624; color: #f7dc94; font: 700 calc(var(--u) * 12)/calc(var(--u) * 17) var(--font-main); white-space: nowrap; text-decoration: none; text-shadow: none; box-shadow: 0 2px calc(var(--u) * 5) rgba(0,0,0,.6); }
+body.circus.cc-playing .player-you-info-fixed .player-status:has(.rank-badge) { position: relative; overflow: visible; }
+body.circus.cc-playing .player-you-info-fixed .rank-badge.rank-fugo { background: #2d4d78; color: #eef2f7; } body.circus.cc-playing .player-you-info-fixed .rank-badge.rank-hinmin { background: #c3a679; color: #4a2f1c; }
 body.circus.cc-playing .player-you-info-fixed .turn-timer-gauge-container { position: fixed !important; inset: auto 0 var(--foot) 0 !important; width: auto !important; height: calc(var(--u) * 5) !important; margin: 0 !important; border-radius: 0; transform: none !important; }
 body.circus.cc-playing .altar-container { top: auto !important; bottom: calc(calc(var(--u) * 24) + env(safe-area-inset-bottom, 0px)) !important; right: calc(var(--u) * 11) !important; left: auto !important; width: calc(var(--u) * 50) !important; height: calc(var(--u) * 50) !important; opacity: 1 !important; transform: none !important; z-index: 1900 !important; }
 body.circus.cc-playing .altar-container .altar-base { width: 100% !important; height: 100% !important; inset: 0 !important; transform: none !important; }
 body.circus.cc-playing .altar-pile-card { width: calc(var(--u) * 30) !important; }
 body.circus.cc-playing .altar-count { position: absolute; left: 50% !important; right: auto !important; top: auto !important; bottom: calc(var(--u) * -18) !important; transform: translateX(-50%) !important; padding: 0 calc(var(--u) * 5); font-size: calc(var(--u) * 10.5) !important; line-height: calc(var(--u) * 15); }
-body.circus.cc-playing .btn-fast-forward { bottom: calc(var(--foot) + var(--handh) + calc(var(--u) * 14)) !important; }
 
 /* 手番の合図・相手を選ぶ案内は、場のまんなかに */
 .cc-turn { top: calc(var(--bar, calc(var(--u) * 46)) + var(--mid, calc(var(--u) * 200))); margin-top: calc(var(--u) * -34); }
@@ -142,3 +143,6 @@ body.circus .altar-pile-card { transition: transform .3s ease !important; }
   88% { opacity: 1; } 100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(360deg); opacity: 0; }
 }
 body.circus .bg-jback-indicator { animation: none !important; } body.circus .screen-filter { transition: none !important; }
+body.circus.cc-playing .watch-activator-label.seen { background: linear-gradient(#c22f42, #96162a) !important; color: #fff3d2 !important; }
+body.circus.cc-playing .player-you-info-fixed .hand-count-badge:has(~ .player-status .rank-badge) { display: none; } /* あがった後の0枚は出さない */
+body.circus.cc-playing .player-you-info-fixed .watch-activator-label { left: 0 !important; transform: none !important; }
