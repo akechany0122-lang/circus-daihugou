@@ -834,3 +834,16 @@ body.circus .cc-room .cc-rules { margin: 0; color: #f0d99a; font-weight: 700; }
 .cc-me table { width: 100%; margin-top: 9px; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
 .cc-me :is(th, td) { padding: 5px 1px; text-align: center; font-weight: 700; } .cc-me thead th { font-size: 11.5px; font-weight: 600; white-space: nowrap; } .cc-me tbody tr { border-top: 1px dashed rgba(58,24,18,.35); } .cc-me tbody th { text-align: left; font-size: 12.5px; white-space: nowrap; }
 body.circus .cc-profile-do { position: sticky; bottom: -18px; margin: 0 -22px -18px; padding: 12px 22px 16px; background: linear-gradient(transparent, #2A0510 22%); }
+
+/* 結果のシェア */
+.cc-share-open { display: block; margin: 12px auto 0; padding: 9px 26px; border: 1px solid var(--gold-hi); border-radius: 20px; background: rgba(18,8,14,.85); color: #f7e6bd; font: 700 15px/1.3 var(--font-main); cursor: pointer; }
+.cc-share .cc-dialog-box { width: min(430px, 100%); max-height: 100%; overflow-y: auto; }
+.cc-share img { display: block; width: 100%; aspect-ratio: 1200 / 630; border-radius: 5px; box-shadow: 0 4px 12px rgba(0,0,0,.6); }
+.cc-share .cc-dialog-box p { margin: 12px 0 14px; font-size: 14px; line-height: 1.6; text-align: left; word-break: auto-phrase; }
+.cc-share-x { display: block; width: fit-content; margin: 0 auto; padding: 12px 30px; border-radius: 6px; background: linear-gradient(#97202f, #65121f); box-shadow: inset 0 0 0 1px var(--gold-hi); color: #fbeecb; font: 800 16px/1.2 var(--font-main); text-decoration: none; }
+.cc-share small { display: block; margin-top: 10px; font-size: 12px; line-height: 1.5; color: #d9c7a0; word-break: auto-phrase; text-wrap: balance; }
+.cc-share-more { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 8px; margin-top: 8px; }
+@media (max-height: 610px) { /* 低い画面では、ボタンを横に並べて収める */
+  body.circus .result-actions { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px !important; } body.circus .result-actions button { width: 100% !important; min-width: 0 !important; margin: 0 !important; padding-inline: 4px !important; }
+  .cc-share-open { margin-top: 9px; padding: 7px 22px; }
+}
