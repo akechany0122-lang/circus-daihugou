@@ -76,7 +76,7 @@
       };
       next(); next();
     },
-    word: (rank) => WORDS[rank] || '',
+    word: (rank, n) => (rank === '2' && n > 1 ? `次の人が ${n * 2}枚減る` : WORDS[rank] || ''), // 2だけは、出した枚数で減る数が変わる
     quick(el, rate) { if (el.getAnimations) el.getAnimations({ subtree: true }).forEach((a) => { a.playbackRate = PACE * (rate || 1); }); },
     html(rank, side, dull) {
       const act = !dull && ACTS[rank];

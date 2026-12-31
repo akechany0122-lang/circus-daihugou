@@ -83,7 +83,7 @@ body.circus .player-pos.cc-dest .player-avatar-icon { box-shadow: 0 0 0 4px #f0d
   body.circus.cc-playing .selection-overlay-ui.cc-pick.cc-pick.cc-pick, body.circus.cc-playing .exchange-overlay-ui.cc-pick.cc-pick.cc-pick { top: auto !important; bottom: calc(var(--foot) + var(--handh) + 14px) !important; width: min(400px, 92vw) !important; scale: var(--s); transform-origin: 50% 100%; }
   body.circus.cc-playing .selection-overlay-ui.cc-pick.wide.wide.wide { width: min(600px, 92vw / var(--s)) !important; } .cc-pick .cc-pick-ranks { --mw: min(66px, (92vw / var(--s) - 60px) / 7); }
 }
-@media (max-width: 768px), (orientation: portrait) { .cc-copy small { font-size: 12px; } }
+@media (max-width: 768px), (orientation: portrait) { .cc-copy small { font-size: 12px; } .cc-copy button > span:last-child { width: 100%; font-size: min(15px, (100vw - 74px) / 24.5); white-space: normal; word-break: keep-all; } }
 @media (max-width: 768px) and (max-height: 600px) { .cc-pick .cc-pick-ranks { --mw: 38px; } body.circus .cc-pick.cc-pick.cc-pick { gap: 6px; padding: 9px 12px 10px; } body.circus .cc-pick .btn-confirm { height: 38px; } }
 
 /* 3 */
@@ -216,7 +216,11 @@ body.circus .shielded-card::after { animation: none !important; border: 2px soli
 .cc-peek-time { width: 34%; max-width: 300px; height: 6px; border-radius: 3px; background: rgba(240,217,154,.2); overflow: hidden; } .cc-peek-time div { height: 100%; background: #e2b958; transform-origin: 0 50%; animation: cc-peek-time linear both; } @keyframes cc-peek-time { to { transform: scaleX(0); } }
 .cc-peek section { box-sizing: border-box; width: 100%; max-width: 1220px; min-height: 0; padding: 8px 10px 10px; border-radius: 8px; background: #3a121f; box-shadow: 0 0 0 2px #a87f3e, 0 8px 18px rgba(0,0,0,.5); }
 .cc-peek h3 { display: flex; align-items: center; justify-content: center; gap: 7px; margin: 0 0 5px; font: 800 15px/24px var(--font-main); } .cc-peek h3 > span { width: 24px; height: 24px; flex: none; border-radius: 50%; box-shadow: 0 0 0 1.5px #d9b56a; background-size: cover; } .cc-peek h3 small { font-size: 13px; color: #e7c98c; } .cc-peek h3 b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cc-peek-cards { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 6px; } .cc-peek .cc-mini.back { background: url('img/card_back.webp') center / cover; } .cc-peek .cc-mini.back::after { display: none; }
+.cc-peek-cards { display: grid; justify-content: center; align-content: center; gap: 6px; }
+.cc-peek-stop { flex: none; min-width: 200px; height: 44px; padding: 0 22px; border: 0; border-radius: 5px; background: linear-gradient(#f3e6c8, #dcc79c); color: #3a1812; font: 800 16px/1 var(--font-main); box-shadow: 0 3px 8px rgba(0,0,0,.45), inset 0 0 0 1px rgba(138,35,49,.5); cursor: pointer; }
+.cc-ask h3 { white-space: nowrap; } body.circus.cc-playing .watch-activator-label.chosen { top: auto !important; bottom: 100% !important; margin-bottom: -14px !important; padding: 1px 8px 2px !important; background: linear-gradient(#c22f42, #96162a) !important; color: #fff3d2 !important; font-size: 13px !important; line-height: 18px !important; }
+.cc-ask-who { display: flex; justify-content: center; gap: 10px; margin: 6px 0 4px; } .cc-ask-who span { display: grid; place-items: center; width: 34px; height: 34px; box-sizing: border-box; border: 2px dashed #a5835a; border-radius: 50%; color: #8a6a48; font: 800 15px/1 var(--font-main); } .cc-ask-who span.on { border: 2px solid #97202f; background-size: cover; }
+ .cc-peek .cc-mini.back { background: url('img/card_back.webp') center / cover; } .cc-peek .cc-mini.back::after { display: none; }
 @media (min-width: 769px) and (orientation: landscape) {
   .cc-peek { gap: 12px; padding: 10px 20px 16px; } .cc-peek-head { font-size: 21px; height: 38px; } .cc-peek-head img { width: 30px; }
   .cc-peek section { display: flex; align-items: center; gap: 16px; padding: 10px 16px; } .cc-peek h3 { flex: 0 0 140px; flex-direction: column; gap: 3px; margin: 0; font-size: 18px; } .cc-peek h3 > span { width: 58px; height: 58px; } .cc-peek h3 b { max-width: 140px; } .cc-peek h3 small { font-size: 15px; }
