@@ -843,7 +843,7 @@ body.circus .cc-profile-do { position: sticky; bottom: -18px; margin: 0 -22px -1
 .cc-share-x { display: block; width: fit-content; margin: 0 auto; padding: 12px 30px; border-radius: 6px; background: linear-gradient(#97202f, #65121f); box-shadow: inset 0 0 0 1px var(--gold-hi); color: #fbeecb; font: 800 16px/1.2 var(--font-main); text-decoration: none; }
 .cc-share small { display: block; margin-top: 10px; font-size: 12px; line-height: 1.5; color: #d9c7a0; word-break: auto-phrase; text-wrap: balance; }
 .cc-share-more { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 8px; margin-top: 8px; }
-@media (max-height: 610px) { /* 低い画面では、ボタンを横に並べて収める */
+@media (max-height: 610px), (max-width: 768px) and (max-height: 720px) { /* 低い画面では、ボタンを横に並べて収める */
   body.circus .result-actions { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px !important; } body.circus .result-actions button { width: 100% !important; min-width: 0 !important; margin: 0 !important; padding-inline: 4px !important; }
   .cc-share-open { margin-top: 9px; padding: 7px 22px; }
 }
