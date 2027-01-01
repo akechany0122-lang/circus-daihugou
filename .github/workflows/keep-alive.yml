@@ -1,0 +1,14 @@
+# 無料のサーバーは、しばらく使われないと休止する。2日に1回だけ、公開のランキングを1件読んで起こしておく
+# （キーは、ゲームの中にも入っている公開用のもの）
+name: Keep server awake
+on:
+  schedule:
+    - cron: '17 3 */2 * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: curl -fsS --retry 3 -o /dev/null -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlicGN5endveW9mcW5jdndhanNtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQxMjkwMjcsImV4cCI6MjEwOTcwNTAyN30.gyWpNAUfGsBlY9QWF0FarGUhUvEt1ti8lgSS_D1DqYE" 'https://ibpcyzwoyofqncvwajsm.supabase.co/rest/v1/circus_players?select=display_name&limit=1'
