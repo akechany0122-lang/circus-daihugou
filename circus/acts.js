@@ -118,6 +118,7 @@
   window.CircusSign = {
     html: (i, place) => ({ __html: SIGNS[i] ? signHtml(i, place) : '' }),
     show(index, who, rate, place) { if (SIGNS[index] && !(rate > 5)) { queue.push({ index, who, place, rate: rate || 1 }); setTimeout(pump, index === 3 ? 100 : 1100 / (rate || 1)); } },
+    busy: () => showing || queue.length > 0,
     clear() { queue.length = 0; showing = false; document.querySelectorAll('.cc-sign:not(.stay)').forEach((d) => d.remove()); }
   };
 })();

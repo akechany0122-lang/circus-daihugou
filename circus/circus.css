@@ -801,13 +801,11 @@ body.circus { overflow: hidden !important; overflow: clip !important; height: 10
 }
 body.circus .cc-room .cc-rules { margin: 0; color: #f0d99a; font-weight: 700; }
 /* 観戦：あがった後、残った人の手札を見る */
-.cc-spec { position: absolute; left: 50%; bottom: calc(var(--u) * 42); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 6); animation: a-say .4s 1.6s ease-out both; font-family: var(--font-main); }
-.cc-spec p { display: flex; align-items: center; gap: calc(var(--u) * 6); margin: 0; padding: calc(var(--u) * 3) calc(var(--u) * 12); white-space: nowrap; border-radius: calc(var(--u) * 20); background: rgba(18,8,14,.88); color: #f3e6c8; font-size: calc(var(--u) * 14); font-weight: 700; line-height: 1.6; }
-.cc-spec p b { color: #e9bf5f; } .cc-spec p small { font-size: calc(var(--u) * 13); color: #d9c39a; }
-.cc-spec p i { width: calc(var(--u) * 24); height: calc(var(--u) * 24); border-radius: 50%; background-size: cover; box-shadow: 0 0 0 1.5px #d9b56a; }
-.cc-spec-cards { position: relative; animation: cc-peek .25s ease-out; }
-.cc-spec-cards button { position: absolute; top: 0; padding: 0; border: 0; background: none; cursor: pointer; transition: translate .15s; } .cc-spec-cards button.on { translate: 0 calc(var(--u) * -8); }
-.cc-spec-cards button:focus-visible .cc-mini, .cc-spec-tabs button:focus-visible { outline: 3px solid #ffe9b0; outline-offset: 2px; }
+.cc-spec { position: fixed; z-index: 1240; left: calc(var(--u) * 8); bottom: calc(var(--foot) + var(--handh) + var(--u) * 24); margin: 0; padding: calc(var(--u) * 3) calc(var(--u) * 11); white-space: nowrap; border-radius: calc(var(--u) * 20); background: rgba(18,8,14,.88); color: #f3e6c8; font: 700 calc(var(--u) * 13)/1.6 var(--font-main); pointer-events: none; animation: cc-spec-in .4s .6s ease-out both; }
+@keyframes cc-spec-in { from { opacity: 0; } }
+.cc-spec b { margin-right: calc(var(--u) * 7); color: #e9bf5f; }
+body.circus:has(.cc-preview) .cc-spec { visibility: hidden; }
+.cc-spec-tabs button:focus-visible { outline: 3px solid #ffe9b0; outline-offset: 2px; }
 .cc-spec-tabs { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 8); width: 100%; height: calc(var(--u) * 48); pointer-events: auto; }
 .cc-spec-tabs button { height: calc(var(--u) * 42); padding: 0 calc(var(--u) * 12); border: 1px solid #b08a48; border-radius: calc(var(--u) * 22); background: rgba(18,8,14,.9); color: #f3e2ba; font: 700 calc(var(--u) * 14)/1 var(--font-main); white-space: nowrap; cursor: pointer; }
 .cc-spec-tabs button.face { width: calc(var(--u) * 42); padding: calc(var(--u) * 3); border-radius: 50%; } .cc-spec-tabs .face i { display: block; width: 100%; height: 100%; border-radius: 50%; background-size: cover; }
