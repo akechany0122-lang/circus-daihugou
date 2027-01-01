@@ -39,11 +39,53 @@
     } catch (e) { /* 音が出せない環境では黙って進む */ }
   }
 
+  /* 曲：再生の部品は1つだけを使い回す。スマホは「タップで一度鳴らした部品」しか、後から自由に鳴らせないため
+     （場面ごとに新しく作ると、幕の後や通信で始まった試合で断られて、無音のままになる）。
+     止まっていたら、次のタップ・画面に戻った時・数秒ごとの見回りで鳴らし直す */
+  const Music = {
+    el: null, want: null, got: {}, last: -1, stuck: 0,
+    url(f) { return this.got[f] || f; },
+    load(f) { // 先に丸ごと受け取っておく。通信が切れても、くり返しの頭で止まらない
+      if (this.got[f] === undefined) { this.got[f] = null; fetch(f).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => { this.got[f] = URL.createObjectURL(new Blob([b], { type: 'audio/mp4' })); }).catch(() => { delete this.got[f]; }); }
+    },
+    set(f, volume) {
+      if (!this.el) {
+        this.el = new Audio(); this.el.loop = true; this.el.preload = 'auto';
+        this.el.addEventListener('pause', () => setTimeout(() => this.keep(), 400));
+        this.el.addEventListener('ended', () => this.keep());
+      }
+      this.want = f; this.last = -1; this.stuck = 0;
+      this.el.volume = volume; this.el.src = this.url(f); this.load(f); this.keep();
+    },
+    stop() { this.want = null; if (this.el) this.el.pause(); },
+    keep() {
+      const a = this.el;
+      if (!a || !this.want || document.hidden) return;
+      if (a.error) { a.src = this.url(this.want); a.load(); }
+      if (a.paused) { const p = a.play(); if (p) p.catch(() => {}); }
+    },
+    watch() { // 鳴っているはずなのに進んでいない時は、読み直す
+      const a = this.el;
+      if (!a || !this.want || document.hidden) { this.last = -1; return; }
+      this.stuck = !a.paused && a.currentTime === this.last ? this.stuck + 1 : 0; this.last = a.currentTime;
+      if (this.stuck >= 3) { this.stuck = 0; a.src = this.url(this.want); a.load(); }
+      this.keep();
+    }
+  };
+  ['pointerup', 'touchend', 'click', 'keydown'].forEach((t) => document.addEventListener(t, () => Music.keep(), { capture: true, passive: true }));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) { if (Music.el) Music.el.pause(); } else { Music.keep(); if (ac) wake(); } });
+  ['pageshow', 'focus'].forEach((t) => window.addEventListener(t, () => Music.keep()));
+  setInterval(() => Music.watch(), 2000);
+
   const RANK_SE = { '5_SOLO': '5', '10_NO_EFFECT': '5', 'Joker': 'JOKER' };
 
   window.CircusAudio = {
     play,
+    music: Music,
     install(sm) {
+      sm._playBGM = (file, type) => { if (sm.bgmType === type && Music.want) { Music.keep(); return; } sm.bgmType = type; Music.set(file, sm.bgmVolume); };
+      sm.stopBGM = () => { sm.bgmType = null; Music.stop(); };
+      sm.flushPendingBGM = () => Music.keep();
       sm.playTitleBGM = () => sm._playBGM(AUDIO + 'bgm_title.m4a', 'title');
       sm.playHomeBGM = () => sm._playBGM(AUDIO + 'bgm_home.m4a', 'home');
       sm.playGameBGM = () => sm._playBGM(AUDIO + 'bgm_battle.m4a', 'game');

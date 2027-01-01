@@ -75,3 +75,9 @@
 @media (hover: hover) and (pointer: fine) {
   body.circus.cc-playing .player-area.player-0 .card.selectable:hover:not(.mobile-selected) { translate: 0 calc(var(--u) * -9); }
 }
+
+@media (min-width: 769px) and (orientation: landscape) {
+  /* 能力の一覧：左上の「演出」のとなり（オンラインでは「演出」がないので、その場所） */
+  body.circus .cc-guide-open { top: calc(var(--u) * 16); bottom: auto; right: auto; left: calc(var(--u) * 256); height: calc(var(--u) * 38); font-size: calc(var(--u) * 13); }
+  body.circus.cc-online .cc-guide-open { left: calc(var(--u) * 126); }
+}
