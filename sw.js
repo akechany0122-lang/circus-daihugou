@@ -19,7 +19,12 @@ self.addEventListener('fetch', (event) => {
 
   const fresh = async (cache) => {
     const res = await fetch(req);
-    if (res.ok) await cache.put(req, res.clone());
+    if (res.ok) {
+      await cache.put(req, res.clone());
+      // 更新のたびに ?v= の違う古いものがたまらないように、同じファイルの前の版を消す
+      const here = new URL(req.url);
+      if (here.searchParams.has('v')) for (const old of await cache.keys()) { const u = new URL(old.url); if (u.pathname === here.pathname && u.search !== here.search) await cache.delete(old); }
+    }
     return res;
   };
   event.respondWith((async () => {

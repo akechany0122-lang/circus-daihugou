@@ -1,7 +1,12 @@
 {
   "name": "サーカスは大富豪",
   "short_name": "サーカスは大富豪",
-  "start_url": "./index.html",
+  "description": "すべてのカードに能力がある大富豪",
+  "lang": "ja",
+  "id": "./",
+  "start_url": "./?from=app",
+  "scope": "./",
+  "categories": ["games"],
   "display": "standalone",
   "background_color": "#0e0b0f",
   "theme_color": "#0e0b0f",

@@ -13,9 +13,11 @@
   <link rel="apple-touch-icon" href="./icon-192.png?v=5">
   <title>サーカスは大富豪</title>
   <meta name="description" content="すべてのカードに能力がある大富豪。サーカスのオーナーになって、カードの能力で競うカードゲームです。ひとりでも、友だちとも、オンラインでも、無料で遊べます。">
+  <link rel="canonical" href="https://akechany0122-lang.github.io/circus-daihugou/">
   <meta property="og:title" content="サーカスは大富豪">
   <meta property="og:description" content="すべてのカードに能力がある大富豪。サーカスのオーナーになって、カードの能力で競おう。">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
   <meta property="og:site_name" content="サーカスは大富豪">
   <meta property="og:url" content="https://akechany0122-lang.github.io/circus-daihugou/">
   <meta property="og:image" content="https://akechany0122-lang.github.io/circus-daihugou/share.jpg?v=1">
@@ -23,6 +25,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="サーカスは大富豪。すべてのカードに能力がある大富豪">
   <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":["VideoGame","WebApplication"],"name":"サーカスは大富豪","url":"https://akechany0122-lang.github.io/circus-daihugou/","image":"https://akechany0122-lang.github.io/circus-daihugou/share.jpg","description":"すべてのカードに能力がある大富豪。サーカスのオーナーになって、カードの能力で競うカードゲームです。","inLanguage":"ja","genre":["カードゲーム","大富豪"],"applicationCategory":"GameApplication","operatingSystem":"iOS, Android, Windows, macOS","gamePlatform":"Web browser","playMode":["SinglePlayer","MultiPlayer"],"numberOfPlayers":{"@type":"QuantitativeValue","minValue":1,"maxValue":4},"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"}}</script>
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Cinzel:wght@700&family=Noto+Serif+JP:wght@400;700&display=swap"
     rel="stylesheet">
@@ -6255,18 +6258,19 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="circus/circus.css?v=1278">
-  <link rel="stylesheet" href="circus/acts.css?v=1278">
-  <link rel="stylesheet" href="circus/phone.css?v=1278">
-  <link rel="stylesheet" href="circus/wide.css?v=1278">
-  <link rel="stylesheet" href="circus/intro.css?v=1278">
-  <script src="circus/circus.js?v=1278"></script>
-  <script src="circus/stage-fx.js?v=1278"></script>
-  <script src="circus/acts.js?v=1278"></script>
-  <script src="circus/intro.js?v=1278"></script>
-  <script src="circus/bank.js?v=1278"></script>
-  <script src="circus/lessons.js?v=1278"></script>
-  <script src="circus/share.js?v=1278"></script>
+  <link rel="stylesheet" href="circus/circus.css?v=1279">
+  <link rel="stylesheet" href="circus/acts.css?v=1279">
+  <link rel="stylesheet" href="circus/phone.css?v=1279">
+  <link rel="stylesheet" href="circus/wide.css?v=1279">
+  <link rel="stylesheet" href="circus/intro.css?v=1279">
+  <script src="circus/safe.js?v=1279"></script>
+  <script src="circus/circus.js?v=1279"></script>
+  <script src="circus/stage-fx.js?v=1279"></script>
+  <script src="circus/acts.js?v=1279"></script>
+  <script src="circus/intro.js?v=1279"></script>
+  <script src="circus/bank.js?v=1279"></script>
+  <script src="circus/lessons.js?v=1279"></script>
+  <script src="circus/share.js?v=1279"></script>
   <script src="ads.js"></script>
   <script src="vendor/react-18.3.1.js"></script>
   <script src="vendor/react-dom-18.3.1.js"></script>
@@ -6275,6 +6279,7 @@
 </head>
 
 <body class="circus">
+  <noscript><p style="position:fixed;inset:0;z-index:10000002;margin:0;padding:40vh 20px 0;background:#12080d;color:#f3e6c8;text-align:center;line-height:1.8">このゲームで遊ぶには、ブラウザの設定で<br>JavaScriptを使えるようにしてください。</p></noscript>
   <script>
     window.onerror = function(message, source, lineno, colno, error) {
       console.error("Runtime Error:", message, source, lineno, error); // 遊ぶ人に技術的な文を見せない
@@ -6330,6 +6335,8 @@
     <p>手札を早くなくした人ほど上の位になります。どのカードにも能力があるので、使う順番を考えて、早く出し切りましょう。</p>
     <h3 style="color: #eee; font-size: 1.3rem; margin-top: 30px; border-left: 4px solid var(--color-gold); padding-left: 10px;">チップ</h3>
     <p>はじめに1,000枚持っています。オンライン対戦は参加料が100枚で、大富豪は220枚、富豪は120枚、貧民は60枚を受け取ります。ひとりで遊ぶ対戦でも、順位に応じて少しもらえます（1日200枚まで）。100枚より少なくなったら、「チップを借りる」で500枚借りられますが、名前に「借」の印が付きます。600枚返すと、印が1つ消えます。チップは遊びのための点数で、お金とは交換できません。</p>
+    <h3 style="color: #eee; font-size: 1.3rem; margin-top: 30px; border-left: 4px solid var(--color-gold); padding-left: 10px;">このゲームについて</h3>
+    <p>カードや背景の絵は、画像生成AIで作り、選んで手を加えたものです。音楽と効果音は、このゲームのために作りました。</p>
     <hr style="border: 0; border-top: 1px solid #444; margin: 50px 0;">
 
     <h2 id="terms" style="color: var(--color-gold); border-bottom: 1px solid var(--color-gold); padding-bottom: 10px;">利用規約</h2>
@@ -6341,13 +6348,16 @@
         <ul style="margin-top: 5px;">
           <li>法令または公序良俗に違反する行為</li>
           <li>本ゲームのサーバーやネットワークの機能を破壊したり、妨害したりする行為</li>
+          <li>他の人を傷つける名前や写真、他人の写真を本人の許可なく使う行為</li>
           <li>他のユーザーに対する嫌がらせ、誹謗中傷、意図的な遅延など、プレイを著しく妨害する行為</li>
           <li>本ゲームのシステム、デザイン、画像、音声等の著作権を侵害する行為</li>
         </ul>
       </li>
       <li style="margin-bottom: 10px;"><strong>第4条（利用制限）</strong> 管理者は、ユーザーが本規約のいずれかに違反した場合、事前の通知なく、本ゲームの利用を制限できるものとします。</li>
-      <li style="margin-bottom: 10px;"><strong>第5条（免責事項）</strong> 管理者は、本ゲームに事実上または法律上の瑕疵がないことを明示的にも黙示的にも保証しておりません。本ゲームに起因してユーザーに生じたあらゆる損害について一切の責任を負いません。</li>
+      <li style="margin-bottom: 10px;"><strong>第5条（免責事項）</strong> 管理者は、本ゲームに事実上または法律上の瑕疵がないことを明示的にも黙示的にも保証しておりません。本ゲームに起因してユーザーに生じた損害について、管理者の故意または重大な過失による場合を除き、責任を負いません。</li>
+      <li style="margin-bottom: 10px;"><strong>第6条（変更と終了）</strong> 管理者は、本ゲームの内容や本規約を変更したり、本ゲームの提供を終えたりすることがあります。変更した規約は、当サイトに掲載したときから効力を生じます。</li>
     </ul>
+    <p>公開日：2026年12月31日　最終更新日：2027年1月1日</p>
 
     <h2 id="privacy" style="color: var(--color-gold); border-bottom: 1px solid var(--color-gold); padding-bottom: 10px; margin-top: 60px;">プライバシーポリシー</h2>
     <p>本ゲームおよび本サイト（以下、「当サイト」といいます。）は、ユーザーの個人情報の取扱いについて、以下のとおりプライバシーポリシー（以下、「本ポリシー」といいます。）を定めます。</p>
@@ -6356,11 +6366,11 @@
     <p>遊ぶために、氏名、住所、電話番号などを入力していただくことはありません。当サイトが扱う情報は次のとおりです。</p>
     <ul>
       <li style="margin-bottom: 10px;"><strong>名前とチップの記録</strong>：プロフィールの名前と、チップの記録（持っている数・獲得した数・借りた印・対戦の結果）を、ゲームの進行とランキングの表示のために保存します。名前・獲得した数・借りた印は、ほかの人にも見えます。本名など、知られたくない名前は付けないでください。</li>
-      <li style="margin-bottom: 10px;"><strong>アイコンの写真</strong>：選んだ写真は小さくしてお使いの端末に保存し、対戦中は同じ部屋の人に送って表示します。ランキングには使わず、当サイトのデータベースにも保存しません。</li>
+      <li style="margin-bottom: 10px;"><strong>アイコンの写真</strong>：選んだ写真は小さくしてお使いの端末に保存し、対戦中は同じ部屋の人に送って表示します。ランキングには使わず、当サイトのデータベースにも保存しません。知らない人どうしの「オンライン対戦」では、写真は送らず、カードの絵を表示します。</li>
       <li style="margin-bottom: 10px;"><strong>端末の中の記録</strong>：名前、練習の進み具合、戦績、チップの記録と結び付ける番号を、お使いのブラウザに保存します。ブラウザのデータを消すと、前の記録には戻れません。</li>
       <li style="margin-bottom: 10px;"><strong>人数の計測</strong>：遊んだ人の数を知るため、端末ごとに無作為な番号を付け、遊びに来た日、どこから来たか（Xや検索など）、遊んだ試合やシェアの回数を180日間保存します。名前やチップの記録とは結び付けません。</li>
     </ul>
-    <p>保存された記録の削除を希望される場合は、「お問い合わせ」からご連絡ください。</p>
+    <p>保存された記録の削除を希望される場合は、「お問い合わせ」から、ゲームで使っている名前を添えてご連絡ください。</p>
 
     <h3 style="color: #ccc; font-size: 1.1rem; margin-top: 20px;">2. 広告の配信について（Google AdSense）</h3>
     <p>当サイトでは、第三者配信の広告サービス（Google AdSense）を利用しております。広告配信事業者は、ユーザーの興味に応じた商品やサービスの広告を表示するため、当サイトや他サイトへのアクセスに関する情報である「Cookie」（氏名、住所、メールアドレス、電話番号は含まれません）を使用することがあります。<br>
@@ -6371,12 +6381,13 @@
 
     <h3 style="color: #ccc; font-size: 1.1rem; margin-top: 20px;">4. プライバシーポリシーの変更</h3>
     <p>本ポリシーの内容は、法令その他本ポリシーに別段の定めのある事項を除いて、ユーザーに通知することなく変更することができるものとします。変更後のプライバシーポリシーは、当サイトに掲載したときから効力を生じるものとします。</p>
+    <p>公開日：2026年12月31日　最終更新日：2027年1月1日</p>
 
   </section>
     </details>
   </div>
 
-  <script defer src="game.js?v=1278"></script>
+  <script defer src="game.js?v=1279"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {

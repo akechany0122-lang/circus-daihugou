@@ -1,3 +1,4 @@
+window.__adsReady = true; // 広告を止める道具でこのファイルが届かない時は、ゲーム側が広告なしで先へ進む
 window.addEventListener('requestInterstitialAd', function(e) {
     var onComplete = e.detail && e.detail.onComplete;
     var hasCompleted = false;
