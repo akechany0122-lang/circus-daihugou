@@ -855,3 +855,27 @@ body.circus .cc-profile-do { position: sticky; bottom: -18px; margin: 0 -22px -1
 .cc-trouble p { margin: 0 0 20px; font-size: 14.5px; line-height: 1.8; white-space: pre-line; }
 .cc-trouble button { padding: 12px 24px; border: 2px solid #b8893a; border-radius: 6px; background: #8d1f2b; color: #fff3d2; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; }
 .cc-name-ng { color: #ffb3a5; }
+/* スマホが文字だけを勝手に大きくするのを止める */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* 背の低いスマホの、対戦以外の画面：上下の幕を薄くして、題名・札・下の丸ボタンが重ならない場所を作る */
+@media (max-width: 768px) and (max-height: 620px) {
+  body.circus:not(.cc-playing) .mobile-margin-top { height: 22px !important; }
+  body.circus:not(.cc-playing) .mobile-margin-bottom { height: 32px !important; }
+  body.circus:not(.cc-playing) .top-right-icon-buttons { bottom: 56px !important; }
+  body.circus:not(.cc-playing) .mode-aux-buttons.left-aligned { bottom: 52px !important; }
+  body.circus .stage2-top-logo { top: 26px !important; width: auto !important; } body.circus .stage2-top-logo img { width: auto !important; height: 17vh !important; max-width: none !important; }
+  body.circus .cc-menu { top: calc(17vh + 42px); }
+}
+/* 幅のとても狭いスマホ：下の丸ボタンと賭けの列を、画面の中に収める */
+@media (max-width: 350px) {
+  body.circus .top-right-icon-buttons { gap: 20px !important; right: 12px !important; }
+  body.circus:has(.title-card-fan) .top-right-icon-buttons { gap: 28px !important; }
+  body.circus .mode-aux-buttons.left-aligned { left: 10px !important; }
+  .cc-room .cc-stakes { gap: 4px; } .cc-room .cc-stakes > span { min-width: 4em; margin-right: 0; font-size: 13px; } .cc-room .cc-stakes button { min-width: 40px; padding: 0 5px; font-size: 13px; }
+  .cc-menu .cc-ticket-art { flex-basis: 66px; } .cc-booth-chips { margin-right: 8px; gap: 3px; font-size: 16px; } .cc-booth-chips img { width: 20px; height: 20px; } .cc-booth .cc-ticket-text { padding-inline: 8px 4px; }
+  body.circus .mode-aux-buttons .btn-back { padding-inline: 8px !important; font-size: 12.5px !important; letter-spacing: 0 !important; }
+  body.circus .top-right-icon-buttons:not(:has(> :nth-child(4))) { gap: 14px !important; right: 8px !important; }
+  .cc-spec-tabs { gap: 3px; } .cc-spec-tabs button { padding: 0 7px; font-size: 12.5px; } .cc-spec-tabs button.face { width: 32px; height: 32px; }
+  .cc-booth .cc-ticket-text b { font-size: 15px !important; white-space: nowrap; letter-spacing: 0; }
+}
+@media (min-width: 351px) and (max-width: 374px) { body.circus:not(:has(.title-card-fan)) .top-right-icon-buttons { gap: 18px !important; right: 14px !important; } body.circus .mode-aux-buttons.left-aligned { left: 10px !important; } }

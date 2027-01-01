@@ -173,9 +173,11 @@
   const TALL = window.matchMedia('(max-width: 768px), (orientation: portrait)');
   const Fit = { tall: true, s: 1 };
   function fit() {
-    const w = window.innerWidth, h = window.innerHeight;
+    // 開いた直後や一部のアプリ内ブラウザでは、innerWidth が実際より広く返ることがある。狭いほうを使う
+    // （広いほうを信じると、スマホなのにすべてが大きくなる）
+    const w = Math.min(window.innerWidth, document.documentElement.clientWidth || Infinity), h = window.innerHeight;
     Fit.tall = TALL.matches;
-    Fit.s = Fit.tall ? Math.max(1, Math.min(w / 560, h / 860, 2.4)) : Math.max(0.6, Math.min(w / 1080, h / 760, 2));
+    Fit.s = w < 600 && Fit.tall ? 1 : Fit.tall ? Math.max(1, Math.min(w / 560, h / 860, 2.4)) : Math.max(0.6, Math.min(w / 1080, h / 760, 2));
     document.documentElement.style.setProperty('--u', `${Fit.s}px`);
     document.documentElement.style.setProperty('--s', Fit.s);
     low();
@@ -190,6 +192,7 @@
   }
   fit();
   window.addEventListener('resize', fit);
+  window.addEventListener('pageshow', fit); window.addEventListener('load', fit);
   document.addEventListener('focusin', low);
   document.addEventListener('focusout', () => setTimeout(low, 600)); // キーボードが閉じて、高さが戻るのを待つ
   window.CircusFit = { get: () => ({ ...Fit, w: window.innerWidth, h: window.innerHeight }) };
@@ -221,7 +224,11 @@
     // 輪は、どの画面でも同じくらいの丸み（高さ＝幅の8割）に見せる。スマホだけは幅いっぱいに使う
     // 横長：上の席と手札の間、左右の席の内側に収まる、いちばん大きい輪
     const u = Fit.s;
-    const h = !Fit.tall ? Math.min(vh - 354 * u, (vw - 400 * u) * 0.8) : vw < 600 ? Math.min(vw * 0.98 * 0.82, vh * 0.42) : Math.min(vw * 0.98 * 0.8, vh * 0.5);
+    let h = !Fit.tall ? Math.min(vh - 354 * u, (vw - 400 * u) * 0.8) : vw < 600 ? Math.min(vw * 0.98 * 0.82, vh * 0.42) : Math.min(vw * 0.98 * 0.8, vh * 0.5);
+    if (Fit.tall) { // 縦長：相手の名前の下から始まる大きさまで。名前や顔に、輪をかけない
+      const names = [...table.querySelectorAll('.player-pos:not(.pos-bottom) .player-status')].map((e) => e.getBoundingClientRect().bottom);
+      if (names.length) h = Math.max(120, Math.min(h, 2 * (cy - (Math.max(...names) - t.top) - 5 * u)));
+    }
     const w = Fit.tall && vw < 600 ? vw * 0.98 : h / 0.8;
     const key = [cx, cy, w, h].map(Math.round).join();
     if (key === lastLayout) return;
